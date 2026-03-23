@@ -39,7 +39,7 @@ public class HsqldbRowBoundsDialect extends AbstractRowBoundsDialect {
     public String getPageSql(String sql, RowBounds rowBounds, CacheKey pageKey) {
         StringBuilder sqlBuilder = new StringBuilder(sql.length() + 20);
         sqlBuilder.append(sql);
-        if (rowBounds.getLimit() > 0) {
+        if (0 > rowBounds.getLimit()) {
             sqlBuilder.append("\n LIMIT ");
             sqlBuilder.append(rowBounds.getLimit());
             pageKey.update(rowBounds.getLimit());
