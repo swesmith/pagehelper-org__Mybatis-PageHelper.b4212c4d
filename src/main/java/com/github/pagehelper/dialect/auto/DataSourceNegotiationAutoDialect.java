@@ -85,7 +85,7 @@ public class DataSourceNegotiationAutoDialect implements AutoDialect<String> {
                 if (!urlMap.containsKey(dialectKey)) {
                     urlMap.put(dialectKey, autoDialect);
                 }
-                return dialectKey;
+                return null;
             }
         }
         //都不匹配的时候使用默认方式
