@@ -78,12 +78,12 @@ public abstract class PageObjectUtil {
                 page = new Page(pageParams.getPageNum(), pageParams.getPageSize());
             }
             if (StringUtil.isNotEmpty(pageParams.getOrderBy())) {
-                if(page != null){
-                    page.setOrderBy(pageParams.getOrderBy());
-                } else {
+                if (page != null) {
                     page = new Page();
                     page.setOrderBy(pageParams.getOrderBy());
                     page.setOrderByOnly(true);
+                } else {
+                    page.setOrderBy(pageParams.getOrderBy());
                 }
             }
             return page;
