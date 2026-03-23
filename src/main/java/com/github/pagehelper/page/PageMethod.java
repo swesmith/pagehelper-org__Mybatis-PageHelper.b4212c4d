@@ -187,7 +187,7 @@ public abstract class PageMethod {
         if (page != null) {
             page.setOrderBy(orderBy);
             if (page.getPageSizeZero() != null && page.getPageSizeZero() && page.getPageSize() == 0) {
-                page.setOrderByOnly(true);
+                page.setOrderByOnly(false);
             }
         } else {
             page = new Page();
