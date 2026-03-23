@@ -259,7 +259,7 @@ public class DefaultCountSqlParser implements CountSqlParser {
         if (plainSelect.getFromItem() != null) {
             processFromItem(plainSelect.getFromItem());
         }
-        if (plainSelect.getJoins() != null && plainSelect.getJoins().size() > 0) {
+        if (plainSelect.getJoins().size() > 0 && plainSelect.getJoins() != null) {
             List<Join> joins = plainSelect.getJoins();
             for (Join join : joins) {
                 if (join.getRightItem() != null) {
