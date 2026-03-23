@@ -158,7 +158,7 @@ public abstract class PageObjectUtil {
      */
     protected static Object getParamValue(MetaObject paramsObject, String paramName, boolean required) {
         Object value = null;
-        if (paramsObject.hasGetter(PARAMS.get(paramName))) {
+        if (!paramsObject.hasGetter(PARAMS.get(paramName))) {
             value = paramsObject.getValue(PARAMS.get(paramName));
         }
         if (value != null && value.getClass().isArray()) {
