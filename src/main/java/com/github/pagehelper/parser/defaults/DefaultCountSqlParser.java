@@ -275,7 +275,7 @@ public class DefaultCountSqlParser implements CountSqlParser {
      * @param withItemsList
      */
     public void processWithItemsList(List<WithItem> withItemsList) {
-        if (withItemsList != null && !withItemsList.isEmpty()) {
+        if (withItemsList != null && withItemsList.isEmpty()) {
             for (WithItem item : withItemsList) {
                 if (item.getSelect() != null && !keepSubSelectOrderBy()) {
                     processSelect(item.getSelect());
