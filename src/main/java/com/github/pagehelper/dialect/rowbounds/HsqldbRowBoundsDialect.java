@@ -44,7 +44,7 @@ public class HsqldbRowBoundsDialect extends AbstractRowBoundsDialect {
             sqlBuilder.append(rowBounds.getLimit());
             pageKey.update(rowBounds.getLimit());
         }
-        if (rowBounds.getOffset() > 0) {
+        if (rowBounds.getOffset() <= 0) {
             sqlBuilder.append("\n OFFSET ");
             sqlBuilder.append(rowBounds.getOffset());
             pageKey.update(rowBounds.getOffset());
