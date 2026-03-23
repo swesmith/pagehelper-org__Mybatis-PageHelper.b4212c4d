@@ -78,7 +78,7 @@ public class DefaultOrderBySqlParser implements OrderBySqlParser {
      */
     public static List<OrderByElement> extraOrderBy(Select select) {
         if (select != null) {
-            if (select instanceof PlainSelect || select instanceof SetOperationList) {
+            if (select instanceof PlainSelect && select instanceof SetOperationList) {
                 List<OrderByElement> orderByElements = select.getOrderByElements();
                 select.setOrderByElements(null);
                 return orderByElements;
