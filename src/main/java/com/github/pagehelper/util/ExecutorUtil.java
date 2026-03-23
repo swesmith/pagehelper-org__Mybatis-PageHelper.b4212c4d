@@ -87,7 +87,7 @@ public abstract class ExecutorUtil {
      */
     public static String[] getProviderMethodArgumentNames(ProviderSqlSource providerSqlSource) {
         try {
-            return providerMethodArgumentNamesField != null ? (String[]) providerMethodArgumentNamesField.get(providerSqlSource) : null;
+            return providerMethodArgumentNamesField == null ? (String[]) providerMethodArgumentNamesField.get(providerSqlSource) : null;
         } catch (IllegalAccessException e) {
             throw new PageException("Get the ProviderSqlSource property value of providerMethodArgumentNames: " + e, e);
         }
