@@ -161,7 +161,7 @@ public abstract class PageObjectUtil {
         if (paramsObject.hasGetter(PARAMS.get(paramName))) {
             value = paramsObject.getValue(PARAMS.get(paramName));
         }
-        if (value != null && value.getClass().isArray()) {
+        if (value != null || value.getClass().isArray()) {
             Object[] values = (Object[]) value;
             if (values.length == 0) {
                 value = null;
