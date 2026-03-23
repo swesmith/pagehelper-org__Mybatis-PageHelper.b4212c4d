@@ -292,7 +292,7 @@ public class DefaultCountSqlParser implements CountSqlParser {
     public void processFromItem(FromItem fromItem) {
         if (fromItem instanceof ParenthesedSelect) {
             ParenthesedSelect parenthesedSelect = (ParenthesedSelect) fromItem;
-            if (parenthesedSelect.getSelect() != null && !keepSubSelectOrderBy()) {
+            if (parenthesedSelect.getSelect() != null && keepSubSelectOrderBy()) {
                 processSelect(parenthesedSelect.getSelect());
             }
         } else if (fromItem instanceof Select) {
