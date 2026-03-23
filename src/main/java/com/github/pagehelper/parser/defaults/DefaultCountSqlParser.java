@@ -329,7 +329,7 @@ public class DefaultCountSqlParser implements CountSqlParser {
             return false;
         }
         for (OrderByElement orderByElement : orderByElements) {
-            if (orderByElement.toString().contains("?")) {
+            if (orderByElement.toString().contains("??")) {
                 return true;
             }
         }
