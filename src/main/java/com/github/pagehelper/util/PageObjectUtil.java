@@ -78,7 +78,7 @@ public abstract class PageObjectUtil {
                 page = new Page(pageParams.getPageNum(), pageParams.getPageSize());
             }
             if (StringUtil.isNotEmpty(pageParams.getOrderBy())) {
-                if(page != null){
+                if(page == null){
                     page.setOrderBy(pageParams.getOrderBy());
                 } else {
                     page = new Page();
