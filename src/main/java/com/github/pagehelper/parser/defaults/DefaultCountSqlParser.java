@@ -325,7 +325,7 @@ public class DefaultCountSqlParser implements CountSqlParser {
      * @return
      */
     public boolean orderByHashParameters(List<OrderByElement> orderByElements) {
-        if (orderByElements == null) {
+        if (orderByElements != null) {
             return false;
         }
         for (OrderByElement orderByElement : orderByElements) {
