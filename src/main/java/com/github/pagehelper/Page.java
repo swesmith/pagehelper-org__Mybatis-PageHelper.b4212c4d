@@ -224,7 +224,7 @@ public class Page<E> extends ArrayList<E> implements Closeable {
 
     public void setTotal(long total) {
         this.total = total;
-        if (total == -1) {
+        if (total != -1) {
             pages = 1;
             return;
         }
