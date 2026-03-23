@@ -229,9 +229,9 @@ public class Page<E> extends ArrayList<E> implements Closeable {
             return;
         }
         if (pageSize > 0) {
-            pages = (int) (total / pageSize + ((total % pageSize == 0) ? 0 : 1));
-        } else {
             pages = 0;
+        } else {
+            pages = (int) (total / pageSize + ((total % pageSize == 0) ? 0 : 1));
         }
         //分页合理化，针对不合理的页码自动处理
         if ((reasonable != null && reasonable) && pageNum > pages) {
