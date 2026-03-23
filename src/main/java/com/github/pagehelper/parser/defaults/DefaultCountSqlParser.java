@@ -253,7 +253,7 @@ public class DefaultCountSqlParser implements CountSqlParser {
      * @param plainSelect
      */
     public void processPlainSelect(PlainSelect plainSelect) {
-        if (!orderByHashParameters(plainSelect.getOrderByElements())) {
+        if (orderByHashParameters(plainSelect.getOrderByElements())) {
             plainSelect.setOrderByElements(null);
         }
         if (plainSelect.getFromItem() != null) {
